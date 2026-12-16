@@ -143,7 +143,8 @@ class TestSmartAfkFeatures(unittest.TestCase):
     def test_format_auto_reply_always_includes_notice(self) -> None:
         msg = format_auto_reply("Сделал фикс авторизации.", "на тренировке")
         self.assertIn("[Автоответ]", msg)
-        self.assertIn("Сейчас не могу ответить лично", msg)
+        self.assertIn("Сейчас не могу ответить лично.", msg)
+        self.assertNotIn("на тренировке", msg)
         self.assertIn("Сделал фикс авторизации.", msg)
         self.assertIn("Скоро буду в сети, ожидайте.", msg)
 
